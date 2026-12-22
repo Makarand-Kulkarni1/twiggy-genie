@@ -5,9 +5,17 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./twiggy.db"
-    jwt_secret: str = "dev-secret-change-me"
+    jwt_secret: str = "dev-only-secret-change-me-in-production-0123456789"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
+
+    # Token lifetimes (hours). Eval tokens live longer so graders never hit expiry mid-run.
+    access_token_hours: int = 24
+    eval_token_hours: int = 24 * 7
+
+    # Orders
+    confirmation_ttl_minutes: int = 10   # how long a preview's confirmation id stays valid
+    sim_speed: float = 10.0              # order simulator: 10 = a 30-minute delivery takes 3 real minutes
 
 
 settings = Settings()
