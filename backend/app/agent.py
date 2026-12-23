@@ -277,6 +277,7 @@ async def run_turn(
     tool_calls = 0
     llm_calls = 0
     llm_ms = tool_ms = 0
+    model_used =""
 
     def save(content: types.Content | None = None) -> None:
         with SessionLocal() as db2:
@@ -298,6 +299,7 @@ async def run_turn(
                     final = payload
             llm_calls += 1
             llm_ms += int((time.perf_counter() - t_llm) * 1000)
+            model_used = getattr(final, "model", "") or model_used
             usage["input_tokens"] += final.input_tokens
             usage["output_tokens"] += final.output_tokens
             model_content = final.content
@@ -360,6 +362,7 @@ async def run_turn(
         "usage": {**usage, "cost_usd": round(estimate_cost_usd(usage["input_tokens"], usage["output_tokens"]), 6)},
         "tool_calls": tool_calls,
         "llm_calls": llm_calls,
+        "model": model_used,
         "llm_ms": llm_ms,      # time spent waiting for the model
         "tool_ms": tool_ms,    # time spent in tools
         "latency_ms": int((time.perf_counter() - started) * 1000),

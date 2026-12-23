@@ -7,7 +7,7 @@ from typing import AsyncIterator
 import httpx
 from google.genai import types
 
-# Approximate USD per 1M tokens for gemini-2.5-flash. Used only for the cost column in the evals.
+# Approximate USD per 1M tokens (check the current Gemini price list). Used only for the cost column in the evals.
 PRICE_INPUT_PER_M = 0.30
 PRICE_OUTPUT_PER_M = 2.50
 
@@ -21,6 +21,7 @@ class LLMResult:
     content: types.Content          # the full model turn (text and/or function calls), ready to store
     input_tokens: int = 0
     output_tokens: int = 0          # includes thinking tokens, which are billed as output
+    model: str = ""                 # which model actually answered (after any failover)
 
 
 # ------------------------------------------------------------------ tool schemas
@@ -53,6 +54,15 @@ def build_declarations(mcp_tools: list[dict]) -> list[types.FunctionDeclaration]
         for t in mcp_tools
     ]
 
+_NETWORK_ERROR_NAMES = {"TransportError", "TimeoutException", "TimeoutError"}
+
+
+def _is_network_error(e: Exception) -> bool:
+    """Timeouts, DNS and connection failures. Matched by class name as well, because the SDK may raise
+    them from a different httpx package than the one we import (httpx vs httpx2)."""
+    return isinstance(e, (httpx.TransportError, OSError, asyncio.TimeoutError)) or any(
+        c.__name__ in _NETWORK_ERROR_NAMES for c in type(e).__mro__
+    )
 
 # ------------------------------------------------------------------ Gemini
 def _merge_parts(parts: list[types.Part]) -> list[types.Part]:
@@ -74,12 +84,17 @@ def _merge_parts(parts: list[types.Part]) -> list[types.Part]:
 
 
 class GeminiLLM:
-    def __init__(self, api_key: str, model: str, thinking_level: str = "medium"):
+    """Gemini with automatic failover: if the main model is overloaded (503), rate limited (429) or
+    unreachable, the same request is retried on the next model in the list instead of failing the chat."""
+
+    def __init__(self, api_key: str, model: str, thinking_level: str = "medium",
+                 fallback_models: list[str] | None = None, timeout_seconds: int = 60):
         from google import genai
 
         self._genai = genai
-        self.client = genai.Client(api_key=api_key)
+        self.client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=timeout_seconds * 1000))
         self.model = model
+        self.models = list(dict.fromkeys([model, *(fallback_models or [])]))
         self.thinking_level = thinking_level
 
     async def generate(
@@ -93,14 +108,16 @@ class GeminiLLM:
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),  # our loop runs the tools
             thinking_config=types.ThinkingConfig(thinking_level=types.ThinkingLevel(self.thinking_level.upper())),
         )
-        last_error: Exception | None = None
-        for attempt in range(3):
+
+        attempts = len(self.models) + 1          # every model once, then the main one again
+        for attempt in range(attempts):
+            model = self.models[attempt % len(self.models)]
             parts: list[types.Part] = []
             usage = None
             started = False
             try:
                 stream = await self.client.aio.models.generate_content_stream(
-                    model=self.model, contents=contents, config=config
+                    model=model, contents=contents, config=config
                 )
                 async for chunk in stream:
                     if chunk.usage_metadata:
@@ -114,22 +131,26 @@ class GeminiLLM:
                             started = True
                             yield "text", p.text
                 break
-            except (self._genai.errors.APIError, httpx.TransportError) as e:
-                last_error = e
-                # network blips (DNS, connect, timeout) and temporary Gemini errors are worth another try
-                retryable = isinstance(e, httpx.TransportError) or getattr(e, "code", None) in (429, 500, 503)
-                if started or not retryable or attempt == 2:
+            except Exception as e:
+                is_api_error = isinstance(e, self._genai.errors.APIError)
+                network = _is_network_error(e)
+                if not (is_api_error or network):
                     raise
-                await asyncio.sleep(1.5 * (attempt + 1))
-        else:  # pragma: no cover
-            raise last_error  # type: ignore[misc]
+                # Network blips and temporary Gemini errors are worth another try. A fallback model that
+                # rejects our settings (4xx) is skipped too. Never retry once text has reached the user.
+                temporary = network or getattr(e, "code", None) in (429, 500, 503)
+                on_fallback = model != self.model
+                if started or attempt == attempts - 1 or not (temporary or on_fallback):
+                    raise
+                await asyncio.sleep(min(1.0 * (attempt + 1), 3.0))
 
         merged = _merge_parts(parts)
+
         if not merged:
             merged = [types.Part(text="Sorry, I could not come up with a reply. Could you rephrase that?")]
             yield "text", merged[0].text
-               # field names differ between SDK versions, so read them defensively
+        # field names differ between SDK versions, so read them defensively
         out_tokens = ((getattr(usage, "candidates_token_count", None) or 0)
                       + (getattr(usage, "thoughts_token_count", None) or 0)) if usage else 0
         in_tokens = (getattr(usage, "prompt_token_count", None) or 0) if usage else 0
-        yield "done", LLMResult(types.Content(role="model", parts=merged), in_tokens, out_tokens)
+        yield "done", LLMResult(types.Content(role="model", parts=merged), in_tokens, out_tokens, model)
