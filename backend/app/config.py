@@ -7,7 +7,8 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./twiggy.db"
     jwt_secret: str = "dev-only-secret-change-me-in-production-0123456789"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_thinking_budget: str = "medium"    # minimal | low | medium | high. Tool-using agents need medium or high.
 
     # Token lifetimes (hours). Eval tokens live longer so graders never hit expiry mid-run.
     access_token_hours: int = 24
