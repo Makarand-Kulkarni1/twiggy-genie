@@ -61,3 +61,8 @@ def test_patch_profile_updates_location(client):
     t = client.post("/api/eval/token", json={"diet": "veg", "city": "Delhi"}).json()["token"]
     r = client.patch("/api/me", json={"city": "Chennai", "allergens": ["Eggs"]}, headers={"Authorization": f"Bearer {t}"})
     assert r.status_code == 200 and r.json()["city"] == "Chennai" and r.json()["allergens"] == ["egg"]
+
+
+def test_home_explains_the_api_instead_of_404(client):
+    body = client.get("/").json()
+    assert body["docs"] == "/docs" and "/mcp" in body["mcp"]

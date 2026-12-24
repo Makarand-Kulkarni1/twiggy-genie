@@ -37,6 +37,18 @@ app.include_router(orders.router)
 app.include_router(chat.router)
 
 
+@app.get("/", include_in_schema=False)
+def home():
+    """Landing JSON so opening the bare API URL explains itself instead of showing a 404."""
+    return {
+        "name": "Twiggy Genie API",
+        "docs": "/docs",
+        "health": "/health",
+        "mcp": "/mcp (Streamable HTTP, header: Authorization: Bearer <token>)",
+        "get_a_test_token": "POST /api/eval/token with {\"diet\",\"allergens\",\"city\",\"budget\"}",
+    }
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
