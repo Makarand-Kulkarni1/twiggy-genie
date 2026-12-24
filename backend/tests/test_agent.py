@@ -220,7 +220,7 @@ def test_conversation_history_is_kept_and_isolated(client, use_llm):
     assert client.get(f"/api/conversations/{cid}/messages", headers=b).status_code == 404
     use_llm([say("x")])
     ev = chat(client, b, "hi", cid)                                           # someone else's conversation id
-    assert ev[-1]["type"] == "error"
+    assert ev[-1]["type"] == "done" and ev[0]["id"] != cid                    # gets a fresh conversation of their own
 
 
 def test_past_orders_feed_the_next_conversation(client, use_llm):
@@ -268,3 +268,23 @@ def test_memory_endpoint_lists_what_genie_remembers(client, use_llm):
     chat(client, auth, "yes", cid)
     lines = client.get("/api/memory", headers=auth).json()["lines"]
     assert any("Mysore Masala Dosa" in l for l in lines)
+
+
+# ------------------------------------------------------------ stale or foreign conversation ids
+def test_unknown_conversation_id_starts_a_fresh_conversation(client, use_llm):
+    """A browser tab can outlive a database reset: it must recover instead of showing 'No such conversation'."""
+    auth = make_user(client)
+    use_llm([say("Hi! What would you like?")])
+    ev = chat(client, auth, "hello", conversation_id="c_does_not_exist")
+    assert ev[0]["type"] == "conversation" and ev[0]["id"] != "c_does_not_exist"
+    assert ev[-1]["type"] == "done"
+
+
+def test_another_users_conversation_id_is_never_continued(client, use_llm):
+    alice = make_user(client)
+    bob = make_user(client)
+    use_llm([say("Hi Alice"), say("Hi Bob")])
+    alice_conv = conv_id(chat(client, alice, "hello", None))
+    ev = chat(client, bob, "hello", conversation_id=alice_conv)
+    assert ev[0]["id"] != alice_conv                                         # Bob gets his own conversation
+    assert client.get(f"/api/conversations/{alice_conv}/messages", headers=bob).status_code == 404

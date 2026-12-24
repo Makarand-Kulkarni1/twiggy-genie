@@ -21,6 +21,7 @@ from google.genai import types
 from sqlalchemy import select
 
 from .commerce import HIGH_VALUE_LIMIT
+from .config import settings
 from .db import SessionLocal
 from .errors import CommerceError
 from .llm import build_declarations, estimate_cost_usd
@@ -213,9 +214,11 @@ def _store(db, conversation_id: str, content: types.Content) -> None:
 def _get_or_create_conversation(db, user_id: int, conversation_id: str | None, first_message: str) -> Conversation:
     if conversation_id:
         conv = db.get(Conversation, conversation_id)
-        if conv is None or conv.user_id != user_id:
-            raise CommerceError("CONVERSATION_NOT_FOUND", "No such conversation", 404)
-        return conv
+        if conv is not None and conv.user_id == user_id:
+            return conv
+        # Unknown id (a browser tab that outlived a database reset) or someone else's id: start a fresh
+        # conversation instead of failing. The client receives the new id in the `conversation` event, and
+        # nothing about the other conversation is revealed either way.
     conv = Conversation(id="c_" + secrets.token_urlsafe(9), user_id=user_id, title=first_message[:80], state={})
     db.add(conv)
     db.flush()
@@ -277,7 +280,7 @@ async def run_turn(
     tool_calls = 0
     llm_calls = 0
     llm_ms = tool_ms = 0
-    model_used =""
+    model_used = ""
 
     def save(content: types.Content | None = None) -> None:
         with SessionLocal() as db2:
