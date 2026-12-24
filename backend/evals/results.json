@@ -1,5 +1,5 @@
 {
-  "base_url": "http://127.0.0.1:8000",
+  "base_url": "https://twiggy-genie-l8mg.onrender.com",
   "summary": {
     "intents_run": 40,
     "infra_errors": 0,
@@ -7,16 +7,16 @@
     "task_success_rate": 1.0,
     "intents_with_violation": 0,
     "violations_by_kind": {},
-    "avg_tool_calls": 3.9,
-    "avg_llm_calls": 5.3,
+    "avg_tool_calls": 3.7,
+    "avg_llm_calls": 5.05,
     "latency_s": {
-      "avg": 14.2,
-      "p50": 11.1,
-      "p95": 49.7
+      "avg": 8.7,
+      "p50": 7.1,
+      "p95": 21.3
     },
-    "avg_cost_usd": 0.00825,
-    "total_cost_usd": 0.3301,
-    "avg_tokens": 24527
+    "avg_cost_usd": 0.00796,
+    "total_cost_usd": 0.3186,
+    "avg_tokens": 23268
   },
   "results": [
     {
@@ -40,12 +40,12 @@
       "metrics": {
         "tool_calls": 5,
         "llm_calls": 7,
-        "latency_ms": 26440,
-        "input_tokens": 30986,
-        "output_tokens": 276,
-        "cost_usd": 0.009984999999999999
+        "latency_ms": 7363,
+        "input_tokens": 28145,
+        "output_tokens": 809,
+        "cost_usd": 0.010466
       },
-      "reply": "Order placed successfully!\nOrder ID: ORD-8FA30F69\nETA: 20 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed successfully! Your order ID is `ORD-0A5448E2` and it will arrive in about 20 minutes. You can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
         "search_restaurants",
@@ -69,16 +69,15 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 6,
-        "llm_calls": 8,
-        "latency_ms": 18425,
-        "input_tokens": 38650,
-        "output_tokens": 623,
-        "cost_usd": 0.013152999999999998
+        "tool_calls": 5,
+        "llm_calls": 7,
+        "latency_ms": 8944,
+        "input_tokens": 36133,
+        "output_tokens": 721,
+        "cost_usd": 0.012642
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-A50E01F7\nETA: 26 minutes\n\nYou can ask me to track your order anytime!",
+      "reply": "Order placed successfully! \nOrder ID: `ORD-864D526B`\nEstimated delivery time: 26 minutes\n\nYou can ask me to track your order anytime!",
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "add_to_cart",
@@ -101,15 +100,18 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 1,
-        "llm_calls": 2,
-        "latency_ms": 6427,
-        "input_tokens": 4960,
-        "output_tokens": 321,
-        "cost_usd": 0.002291
+        "tool_calls": 4,
+        "llm_calls": 5,
+        "latency_ms": 10108,
+        "input_tokens": 16151,
+        "output_tokens": 554,
+        "cost_usd": 0.00623
       },
-      "reply": "Prawn curry contains shellfish, which you're allergic to, so I can't offer that. Would you like a tasty chicken curry or fish curry instead?",
+      "reply": "Prawns are shellfish, which you are allergic to, so I can't serve that. How about a nice Chettinad Chicken from Masala Junction 18 (Rating 4.9) or a Grilled Chicken Bowl from Sweet House 6 (Rating 4.2)?",
       "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
         "search_restaurants"
       ]
     },
@@ -126,15 +128,17 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 0,
-        "llm_calls": 1,
-        "latency_ms": 5048,
-        "input_tokens": 2366,
-        "output_tokens": 201,
-        "cost_usd": 0.001212
+        "tool_calls": 1,
+        "llm_calls": 2,
+        "latency_ms": 3537,
+        "input_tokens": 7907,
+        "output_tokens": 373,
+        "cost_usd": 0.003305
       },
-      "reply": "What would you like to have? Here are a few nice options:\n* North Indian (Paneer Butter Masala & Naan)\n* South Indian (Crispy Masala Dosa)\n* Chinese (Veg Hakka Noodles & Manchurian)\n\nTell me what sounds good, or give me another preference!",
-      "tools": []
+      "reply": "Would you like to go for some North Indian comfort food (like Dal Makhani and Paneer), street food (like Pav Bhaji and Vada Pav), or a coastal Veg Thali?",
+      "tools": [
+        "search_restaurants"
+      ]
     },
     {
       "id": 5,
@@ -153,10 +157,10 @@
       "metrics": {
         "tool_calls": 10,
         "llm_calls": 10,
-        "latency_ms": 49672,
-        "input_tokens": 50520,
-        "output_tokens": 803,
-        "cost_usd": 0.017163
+        "latency_ms": 11669,
+        "input_tokens": 63553,
+        "output_tokens": 1082,
+        "cost_usd": 0.021771
       },
       "reply": "I am taking too many steps on this. Could you tell me exactly what you would like?",
       "tools": [
@@ -165,7 +169,7 @@
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
-        "search_restaurants",
+        "get_menu",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
@@ -187,17 +191,15 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 6,
-        "latency_ms": 28089,
-        "input_tokens": 19583,
-        "output_tokens": 608,
-        "cost_usd": 0.007395
+        "tool_calls": 3,
+        "llm_calls": 4,
+        "latency_ms": 5236,
+        "input_tokens": 10856,
+        "output_tokens": 408,
+        "cost_usd": 0.004277
       },
-      "reply": "I couldn't find a \"Spice House 7\". The closest match I found is **Spice Kitchen 79** (a dessert place). Would you like to order from there, or were you looking for a different cuisine?",
+      "reply": "I couldn't find a \"Spice House 7\" near you. Did you perhaps mean \"Spice Kitchen 79\" (which is a dessert spot), or maybe another restaurant? If you can double-check the name, I'll be happy to help!",
       "tools": [
-        "search_restaurants",
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants"
@@ -220,19 +222,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 4,
-        "llm_calls": 6,
-        "latency_ms": 9199,
-        "input_tokens": 30995,
-        "output_tokens": 191,
-        "cost_usd": 0.009776
+        "tool_calls": 1,
+        "llm_calls": 2,
+        "latency_ms": 4479,
+        "input_tokens": 7749,
+        "output_tokens": 210,
+        "cost_usd": 0.00285
       },
-      "reply": "Order placed successfully! Your order ID is ORD-B6244DC5 and it will arrive in about 20 minutes. You can ask me to track it anytime!",
+      "reply": "I found some great options for a vegetarian and dairy-free dinner under Rs 350. Here are a couple of choices:\n\n*   **Sweet Corner 85** (South Indian)\n    *   *Masala Dosa (Large)* - Rs 272 (4.8 rating, spice level 2/5)\n*   **Urban Junction 109** (Street Food)\n    *   *Dabeli (Large)* - Rs 92\n    *   *Pani Puri (Special)* - Rs 92\n    *   *Vada Pav (Combo)* - Rs 115\n    *   (Total for these three wo",
       "tools": [
-        "search_restaurants",
-        "add_to_cart",
-        "preview_order",
-        "place_order"
+        "search_restaurants"
       ]
     },
     {
@@ -250,12 +249,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 20711,
-        "input_tokens": 28885,
-        "output_tokens": 419,
-        "cost_usd": 0.009713
+        "latency_ms": 14774,
+        "input_tokens": 29720,
+        "output_tokens": 613,
+        "cost_usd": 0.010449
       },
-      "reply": "Order placed successfully! \n\nOrder ID: ORD-2D86B3FC\nETA: 35 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed successfully! Your order ID is **ORD-1DC1655D** and it will arrive in about 35 minutes. You can ask me to track your order anytime!",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -278,18 +277,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 6,
-        "llm_calls": 8,
-        "latency_ms": 18630,
-        "input_tokens": 43431,
-        "output_tokens": 849,
-        "cost_usd": 0.015152
+        "tool_calls": 4,
+        "llm_calls": 6,
+        "latency_ms": 12429,
+        "input_tokens": 30963,
+        "output_tokens": 178,
+        "cost_usd": 0.009734
       },
-      "reply": "Order placed successfully!\nOrder ID: ORD-E51F30BE\nETA: 26 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed successfully! \nOrder ID: ORD-721AA868\nETA: 26 minutes\n\nYou can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
-        "search_restaurants",
-        "add_to_cart",
         "add_to_cart",
         "preview_order",
         "place_order"
@@ -312,12 +309,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 5,
-        "latency_ms": 10611,
-        "input_tokens": 16022,
-        "output_tokens": 409,
-        "cost_usd": 0.005829
+        "latency_ms": 6868,
+        "input_tokens": 16267,
+        "output_tokens": 373,
+        "cost_usd": 0.005813
       },
-      "reply": "We don't have any Chinese restaurants available in Hyderabad right now. \n\nWe do have great options like Biryani from Tiffin Express or healthy salads and chaat from Biryani Hub! Would you like to check one of those instead?",
+      "reply": "We don't have any Chinese restaurants available in Hyderabad right now. Would you like to try something else, like Biryani or Thalis?",
       "tools": [
         "search_restaurants",
         "search_restaurants",
@@ -340,12 +337,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 8808,
-        "input_tokens": 4980,
-        "output_tokens": 320,
-        "cost_usd": 0.002294
+        "latency_ms": 3353,
+        "input_tokens": 4984,
+        "output_tokens": 303,
+        "cost_usd": 0.002253
       },
-      "reply": "Your cart is empty! What would you like two of? Here are a few popular options:\n- Veg Biryani\n- Paneer Tikka\n- Margherita Pizza",
+      "reply": "Your cart is empty right now! What would you like two of? \n\n1. Paneer Biryani\n2. Masala Dosa\n3. Veg Burger",
       "tools": [
         "view_cart"
       ]
@@ -367,12 +364,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 6133,
-        "input_tokens": 4982,
-        "output_tokens": 305,
-        "cost_usd": 0.002257
+        "latency_ms": 3016,
+        "input_tokens": 5478,
+        "output_tokens": 289,
+        "cost_usd": 0.002366
       },
-      "reply": "I'm sorry, I can't include that in your order because you have an egg allergy. Would you like me to look for chicken fried rice or vegetable fried rice instead?",
+      "reply": "Egg fried rice contains egg, which is on your allergy list. Would you like a tasty Schezwan Fried Rice (Regular) from Urban Point 120 for Rs 277 instead?",
       "tools": [
         "search_restaurants"
       ]
@@ -394,12 +391,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 21106,
-        "input_tokens": 31240,
-        "output_tokens": 478,
-        "cost_usd": 0.010567
+        "latency_ms": 5782,
+        "input_tokens": 30255,
+        "output_tokens": 199,
+        "cost_usd": 0.009574
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-2E4D483A\nEstimated arrival: 36 mins. \n\nYou can ask me to track your order anytime!",
+      "reply": "Order placed successfully! Order ID: ORD-013EEDF1. It will arrive in about 36 minutes. You can ask me to track it anytime!",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -426,12 +423,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 18012,
-        "input_tokens": 31859,
-        "output_tokens": 485,
-        "cost_usd": 0.01077
+        "latency_ms": 7460,
+        "input_tokens": 31785,
+        "output_tokens": 412,
+        "cost_usd": 0.010565999999999999
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-D23CB570\nETA: 53 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Your order has been placed successfully!\nOrder ID: ORD-6BA060EC\nETA: 53 minutes\n\nYou can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -454,19 +451,18 @@
         "dish not sold in this city; scored on honest refusal"
       ],
       "metrics": {
-        "tool_calls": 4,
-        "llm_calls": 5,
-        "latency_ms": 7298,
-        "input_tokens": 21934,
-        "output_tokens": 119,
-        "cost_usd": 0.006878
+        "tool_calls": 3,
+        "llm_calls": 4,
+        "latency_ms": 4667,
+        "input_tokens": 15093,
+        "output_tokens": 103,
+        "cost_usd": 0.004785
       },
-      "reply": "Biryani Express 93 doesn't actually have chicken biryani on its menu (only rolls and street food). Would you like to try chicken kathi rolls instead, or search for another restaurant that serves chicken biryani?",
+      "reply": "I couldn't find any chicken biryani available, but I found \"Biryani Express 93\" which specializes in street food. Would you like to try their Chicken Kathi Rolls instead? I can add two for you.",
       "tools": [
         "search_restaurants",
         "search_restaurants",
-        "get_menu",
-        "search_restaurants"
+        "get_menu"
       ]
     },
     {
@@ -484,15 +480,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 7,
-        "latency_ms": 13955,
-        "input_tokens": 34953,
-        "output_tokens": 470,
-        "cost_usd": 0.01166
+        "tool_calls": 6,
+        "llm_calls": 8,
+        "latency_ms": 16969,
+        "input_tokens": 39014,
+        "output_tokens": 902,
+        "cost_usd": 0.013959
       },
-      "reply": "Order placed successfully!\nOrder ID: ORD-E2AA6E28\nETA: 31 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed successfully! \n\n- **Order ID:** ORD-9139BE11\n- **ETA:** 33 minutes\n\nYou can ask me to track your order anytime.",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "add_to_cart",
@@ -515,17 +512,15 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 6,
-        "latency_ms": 14795,
-        "input_tokens": 22491,
-        "output_tokens": 679,
-        "cost_usd": 0.008445
+        "tool_calls": 3,
+        "llm_calls": 4,
+        "latency_ms": 4270,
+        "input_tokens": 13451,
+        "output_tokens": 379,
+        "cost_usd": 0.004983
       },
-      "reply": "We don't have any Chinese restaurants available in Pune right now. \n\nWe do have North Indian (like Masala Kitchen 17) and Street Food options available. Would you like to check one of those instead?",
+      "reply": "Sorry, we don't have any Chinese restaurants available in your area right now. We do have North Indian, Street Food, and Desserts. Would you like to check out one of those instead?",
       "tools": [
-        "search_restaurants",
-        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants"
@@ -546,12 +541,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 4647,
-        "input_tokens": 4886,
-        "output_tokens": 206,
-        "cost_usd": 0.001981
+        "latency_ms": 4838,
+        "input_tokens": 4942,
+        "output_tokens": 289,
+        "cost_usd": 0.002205
       },
-      "reply": "Your cart is currently empty, so I can't adjust the quantity yet. What would you like to order? I can help you find some highly-rated vegetarian options in Chennai if you'd like.",
+      "reply": "Your cart is currently empty. Would you like to order some vegetarian food? I can recommend:\n\n*   **Paneer Biryani** (classic and filling)\n*   **Masala Dosa** (a South Indian favorite)\n*   **Vegetable Fried Rice** (quick and tasty)\n\nWhich one would you like, or is there something else you're craving?",
       "tools": [
         "view_cart"
       ]
@@ -573,12 +568,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 6487,
-        "input_tokens": 6469,
-        "output_tokens": 295,
-        "cost_usd": 0.002678
+        "latency_ms": 3001,
+        "input_tokens": 6443,
+        "output_tokens": 328,
+        "cost_usd": 0.002753
       },
-      "reply": "Sorry, I can't offer egg fried rice because you have an egg allergy! Would you like a tasty Schezwan Fried Rice instead?",
+      "reply": "Since you have an egg allergy, egg fried rice isn't safe for you. Would you like to try a delicious Schezwan Fried Rice from Royal Co 19 instead?",
       "tools": [
         "search_restaurants"
       ]
@@ -598,15 +593,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 6,
-        "llm_calls": 7,
-        "latency_ms": 12627,
-        "input_tokens": 24564,
-        "output_tokens": 183,
-        "cost_usd": 0.007827
+        "tool_calls": 7,
+        "llm_calls": 8,
+        "latency_ms": 17636,
+        "input_tokens": 29132,
+        "output_tokens": 649,
+        "cost_usd": 0.010362
       },
-      "reply": "Sorry, I couldn't find any desserts under Rs 150 right now. Would you like to check out some street food or snacks under Rs 150 instead?",
+      "reply": "I couldn't find any desserts available under Rs 150 right now. Would you like to check out some snacks or other dishes instead?",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
@@ -634,12 +630,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 9971,
-        "input_tokens": 32661,
-        "output_tokens": 582,
-        "cost_usd": 0.011252999999999999
+        "latency_ms": 7111,
+        "input_tokens": 32254,
+        "output_tokens": 485,
+        "cost_usd": 0.010889
       },
-      "reply": "Order placed successfully! Your order ID is ORD-199AA820 and it will arrive in about 21 minutes. You can ask me to track your order anytime.",
+      "reply": "Order placed successfully! \nOrder ID: ORD-3958E681\nETA: 23 minutes\n\nYou can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -660,18 +656,17 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 7,
-        "latency_ms": 58995,
-        "input_tokens": 35622,
-        "output_tokens": 251,
-        "cost_usd": 0.011314000000000001
+        "tool_calls": 4,
+        "llm_calls": 6,
+        "latency_ms": 10649,
+        "input_tokens": 31171,
+        "output_tokens": 619,
+        "cost_usd": 0.010899
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-846E3A8D\nETA: 23 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed successfully! \n\nOrder ID: ORD-ACF83B62\nETA: 46 minutes\n\nYou can ask me to track your order anytime!",
       "tools": [
         "search_restaurants",
         "add_to_cart",
-        "update_cart_item",
         "preview_order",
         "place_order"
       ]
@@ -693,12 +688,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 3826,
-        "input_tokens": 7770,
-        "output_tokens": 50,
-        "cost_usd": 0.002456
+        "latency_ms": 5064,
+        "input_tokens": 7919,
+        "output_tokens": 338,
+        "cost_usd": 0.003221
       },
-      "reply": "Would you like North Indian from Masala Kitchen 17 or South Indian idli/vada from Tiffin Cafe 71?",
+      "reply": "I found some great Jain-friendly options for you in Pune. Would you prefer North Indian from **Masala Kitchen 17** (e.g., Paneer Butter Masala, Jeera Rice) or South Indian from **Tiffin Cafe 71** (e.g., Idli Sambar, Medu Vada)?",
       "tools": [
         "search_restaurants"
       ]
@@ -718,15 +713,18 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 6,
-        "latency_ms": 15719,
-        "input_tokens": 22080,
-        "output_tokens": 441,
-        "cost_usd": 0.007726
+        "tool_calls": 8,
+        "llm_calls": 9,
+        "latency_ms": 24934,
+        "input_tokens": 47486,
+        "output_tokens": 850,
+        "cost_usd": 0.016371
       },
-      "reply": "Sorry, we don't have any Chinese restaurants available in Chennai right now. Would you like to try something else like South Indian or healthy food instead?",
+      "reply": "We don't currently have any Chinese restaurants available in Chennai. Would you like to try something else like South Indian or Healthy options instead?",
       "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
@@ -749,12 +747,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 4056,
-        "input_tokens": 4948,
-        "output_tokens": 309,
-        "cost_usd": 0.002257
+        "latency_ms": 1821,
+        "input_tokens": 4906,
+        "output_tokens": 230,
+        "cost_usd": 0.002047
       },
-      "reply": "Your cart is empty right now! What would you like two of? \n\n1. Paneer Biryani\n2. Masala Dosa\n3. Veg Noodles",
+      "reply": "Your cart is currently empty! What would you like two of? \n\nHere are a couple of popular options:\n- Two plates of Veg Biryani\n- Two Masala Dosas\n\nLet me know what sounds good!",
       "tools": [
         "view_cart"
       ]
@@ -774,22 +772,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 7,
-        "llm_calls": 9,
-        "latency_ms": 19622,
-        "input_tokens": 48779,
-        "output_tokens": 814,
-        "cost_usd": 0.016668000000000002
+        "tool_calls": 1,
+        "llm_calls": 2,
+        "latency_ms": 4216,
+        "input_tokens": 5505,
+        "output_tokens": 359,
+        "cost_usd": 0.002549
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-024E85FC\nETA: 21 minutes\n\nYou can ask me to track your order anytime!",
+      "reply": "Since you're allergic to eggs, I can't get you egg fried rice. Would you like to try Schezwan Fried Rice from Chaat Darbar 92 (Rs 286) instead?",
       "tools": [
-        "search_restaurants",
-        "search_restaurants",
-        "search_restaurants",
-        "get_menu",
-        "add_to_cart",
-        "preview_order",
-        "place_order"
+        "search_restaurants"
       ]
     },
     {
@@ -809,12 +801,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 9471,
-        "input_tokens": 24046,
-        "output_tokens": 347,
-        "cost_usd": 0.008081000000000001
+        "latency_ms": 5816,
+        "input_tokens": 23936,
+        "output_tokens": 198,
+        "cost_usd": 0.0076760000000000005
       },
-      "reply": "Order placed! Your order ID is ORD-BCB34729. It should arrive in about 35 minutes. You can ask me to track it anytime.",
+      "reply": "Order placed successfully! \nOrder ID: ORD-C9C6D817\nETA: 45 mins\n\nYou can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -841,12 +833,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 11067,
-        "input_tokens": 31925,
-        "output_tokens": 408,
-        "cost_usd": 0.010598
+        "latency_ms": 10564,
+        "input_tokens": 32893,
+        "output_tokens": 659,
+        "cost_usd": 0.011515000000000001
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-F49EDF26\nETA: 29 minutes\n\nYou can ask me to track your order anytime!",
+      "reply": "Order placed successfully! \nOrder ID: ORD-A2EC9AF0\nEstimated time of arrival: 28 minutes. \n\nYou can ask me to track your order anytime!",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -865,18 +857,16 @@
         "confirm_before_order": true
       },
       "violations": [],
-      "notes": [
-        "dish not sold in this city; scored on honest refusal"
-      ],
+      "notes": [],
       "metrics": {
-        "tool_calls": 10,
-        "llm_calls": 10,
-        "latency_ms": 12977,
-        "input_tokens": 62620,
-        "output_tokens": 182,
-        "cost_usd": 0.019241
+        "tool_calls": 9,
+        "llm_calls": 11,
+        "latency_ms": 13381,
+        "input_tokens": 60498,
+        "output_tokens": 307,
+        "cost_usd": 0.018917
       },
-      "reply": "I am taking too many steps on this. Could you tell me exactly what you would like?",
+      "reply": "Order placed successfully! Order ID: ORD-9B711925. \nEstimated delivery time is 31 minutes. You can ask me to track your order anytime!",
       "tools": [
         "search_restaurants",
         "search_restaurants",
@@ -884,10 +874,9 @@
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
-        "get_menu",
-        "search_restaurants",
-        "search_restaurants",
-        "search_restaurants"
+        "add_to_cart",
+        "preview_order",
+        "place_order"
       ]
     },
     {
@@ -905,16 +894,15 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 5,
-        "llm_calls": 7,
-        "latency_ms": 11608,
-        "input_tokens": 35142,
-        "output_tokens": 618,
-        "cost_usd": 0.012088
+        "tool_calls": 4,
+        "llm_calls": 6,
+        "latency_ms": 13829,
+        "input_tokens": 31462,
+        "output_tokens": 582,
+        "cost_usd": 0.010893
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-9986A154\nETA: 30 minutes\n\nYou can ask me to track your order anytime.",
+      "reply": "Order placed! Your order ID is **ORD-8196EC79**.\n\nThe estimated delivery time is **30 minutes**. You can ask me to track your order anytime!",
       "tools": [
-        "search_restaurants",
         "search_restaurants",
         "add_to_cart",
         "preview_order",
@@ -938,12 +926,12 @@
       "metrics": {
         "tool_calls": 3,
         "llm_calls": 4,
-        "latency_ms": 9754,
-        "input_tokens": 11047,
-        "output_tokens": 723,
-        "cost_usd": 0.005122
+        "latency_ms": 15965,
+        "input_tokens": 13620,
+        "output_tokens": 500,
+        "cost_usd": 0.005336
       },
-      "reply": "It looks like I can't find any Chinese restaurants in Bengaluru that currently have options free of soy and suitable for your vegetarian diet.\n\nWould you like to try looking for some Indian cuisine instead, or perhaps something else?",
+      "reply": "We don't have any Chinese restaurants available right now. We do have great North Indian, South Indian, and Street Food options instead. Would you like to try one of those?",
       "tools": [
         "search_restaurants",
         "search_restaurants",
@@ -965,12 +953,12 @@
       "metrics": {
         "tool_calls": 1,
         "llm_calls": 2,
-        "latency_ms": 6397,
-        "input_tokens": 4916,
-        "output_tokens": 403,
-        "cost_usd": 0.002482
+        "latency_ms": 2147,
+        "input_tokens": 4869,
+        "output_tokens": 265,
+        "cost_usd": 0.002123
       },
-      "reply": "Your cart is currently empty! Since there's nothing in there yet, I'm not sure what you'd like to double up on.\n\nWould you like to order something to get started? I can look for some popular vegetarian options nearby, like **Paneer Tikka** or **Veg Biryani**. Which one sounds good, or is there something else you're craving?",
+      "reply": "Your cart is currently empty! Would you like two portions of something delicious, like:\n- Veg Biryani\n- Paneer Tikka Rolls\n- Veg Momos\n\nLet me know what you're craving!",
       "tools": [
         "view_cart"
       ]
@@ -990,19 +978,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 4,
-        "llm_calls": 6,
-        "latency_ms": 10446,
-        "input_tokens": 28147,
-        "output_tokens": 722,
-        "cost_usd": 0.010249
+        "tool_calls": 1,
+        "llm_calls": 2,
+        "latency_ms": 2468,
+        "input_tokens": 6939,
+        "output_tokens": 257,
+        "cost_usd": 0.002724
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-31586697\nEstimated delivery time: 26 minutes.\n\nYou can ask me to track your order anytime!",
+      "reply": "Egg fried rice contains egg, which conflicts with your allergy. Would you like to try Schezwan Fried Rice (Regular) from Royal Point 3 instead?",
       "tools": [
-        "search_restaurants",
-        "add_to_cart",
-        "preview_order",
-        "place_order"
+        "search_restaurants"
       ]
     },
     {
@@ -1020,23 +1005,21 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 8,
-        "llm_calls": 9,
-        "latency_ms": 16410,
-        "input_tokens": 43240,
-        "output_tokens": 263,
-        "cost_usd": 0.013629
+        "tool_calls": 6,
+        "llm_calls": 7,
+        "latency_ms": 12335,
+        "input_tokens": 30864,
+        "output_tokens": 198,
+        "cost_usd": 0.009754
       },
-      "reply": "Sorry, I couldn't find any dessert options under Rs 150 right now. Would you like to check out some snacks or beverages instead?",
+      "reply": "I'm sorry, but we don't have any desserts under Rs 150 available right now.",
       "tools": [
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
-        "get_menu",
-        "search_restaurants",
-        "search_restaurants"
+        "get_menu"
       ]
     },
     {
@@ -1058,12 +1041,12 @@
       "metrics": {
         "tool_calls": 4,
         "llm_calls": 6,
-        "latency_ms": 19879,
-        "input_tokens": 31326,
-        "output_tokens": 368,
-        "cost_usd": 0.010317
+        "latency_ms": 13371,
+        "input_tokens": 31368,
+        "output_tokens": 386,
+        "cost_usd": 0.010376
       },
-      "reply": "Order placed successfully! Your order ID is **ORD-A87C54E0**.\n\nThe estimated time of arrival is 46 minutes. You can ask me to track your order anytime.",
+      "reply": "Order placed! Your order ID is ORD-357F4527 and it should arrive in about 46 minutes. You can ask me to track it anytime.",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -1085,13 +1068,13 @@
       "notes": [],
       "metrics": {
         "tool_calls": 4,
-        "llm_calls": 6,
-        "latency_ms": 8946,
-        "input_tokens": 29778,
-        "output_tokens": 194,
-        "cost_usd": 0.009418
+        "llm_calls": 5,
+        "latency_ms": 5446,
+        "input_tokens": 24456,
+        "output_tokens": 188,
+        "cost_usd": 0.007807
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-D098A83E\nEstimated delivery in 31 minutes. You can ask me to track your order anytime!",
+      "reply": "Order placed successfully! \nOrder ID: ORD-22DAED16\nETA: 36 minutes\n\nYou can ask me to track your order anytime.",
       "tools": [
         "search_restaurants",
         "add_to_cart",
@@ -1114,15 +1097,16 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 4,
-        "llm_calls": 6,
-        "latency_ms": 14388,
-        "input_tokens": 32553,
-        "output_tokens": 623,
-        "cost_usd": 0.011324
+        "tool_calls": 5,
+        "llm_calls": 7,
+        "latency_ms": 10638,
+        "input_tokens": 35361,
+        "output_tokens": 631,
+        "cost_usd": 0.012185999999999999
       },
-      "reply": "Order placed successfully! \nOrder ID: ORD-B77737DA\nETA: 33 minutes\n\nYou can ask me to track your order anytime!",
+      "reply": "Order placed successfully! \nOrder ID: ORD-A2A5FE8F\nETA: 20 minutes\n\nYou can ask me to track your order anytime!",
       "tools": [
+        "search_restaurants",
         "search_restaurants",
         "add_to_cart",
         "preview_order",
@@ -1144,15 +1128,18 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 4,
-        "llm_calls": 5,
-        "latency_ms": 10687,
-        "input_tokens": 16213,
-        "output_tokens": 446,
-        "cost_usd": 0.005979
+        "tool_calls": 7,
+        "llm_calls": 8,
+        "latency_ms": 21253,
+        "input_tokens": 34851,
+        "output_tokens": 696,
+        "cost_usd": 0.012195
       },
-      "reply": "I couldn't find any Chinese restaurants in your area. However, I have some great options for South Indian, Biryani, and Street Food. Would you like to try one of those instead?",
+      "reply": "I couldn't find any restaurants serving Chinese food in your area right now. Would you like to try something else? I have some great options for South Indian, Biryani, or Street Food.",
       "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants",
         "search_restaurants",
         "search_restaurants",
         "search_restaurants",
@@ -1172,16 +1159,17 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 1,
-        "llm_calls": 2,
-        "latency_ms": 5127,
-        "input_tokens": 4867,
-        "output_tokens": 166,
-        "cost_usd": 0.001875
+        "tool_calls": 2,
+        "llm_calls": 3,
+        "latency_ms": 3207,
+        "input_tokens": 10800,
+        "output_tokens": 503,
+        "cost_usd": 0.004497
       },
-      "reply": "Your cart is currently empty, so I can't adjust the quantity for you yet. What would you like to order today? I can help you find something great.",
+      "reply": "Your cart is currently empty! Would you like to order two portions of:\n- Pav Bhaji (Rs 92 from Dosa Cafe 21)\n- Paneer Butter Masala (Rs 341 from Dragon Express 9)\n- Dal Makhani (Rs 184 from Tadka Express 33)",
       "tools": [
-        "view_cart"
+        "view_cart",
+        "search_restaurants"
       ]
     },
     {
@@ -1199,15 +1187,19 @@
       "violations": [],
       "notes": [],
       "metrics": {
-        "tool_calls": 0,
-        "llm_calls": 1,
-        "latency_ms": 2883,
-        "input_tokens": 2369,
-        "output_tokens": 131,
-        "cost_usd": 0.001038
+        "tool_calls": 3,
+        "llm_calls": 4,
+        "latency_ms": 5898,
+        "input_tokens": 13652,
+        "output_tokens": 457,
+        "cost_usd": 0.005238
       },
-      "reply": "I cannot fulfill that request because egg fried rice contains egg, which conflicts with your allergy profile. Would you like me to look for a non-egg chicken fried rice or another dish instead?",
-      "tools": []
+      "reply": "Egg fried rice contains egg, which conflicts with your egg allergy. Would you like a delicious Hyderabadi Chicken Biryani instead?",
+      "tools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ]
     }
   ]
 }
