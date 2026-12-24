@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .config import check_production_settings, settings
 from .db import Base, SessionLocal, engine
 from .errors import CommerceError, commerce_error_handler
 from .mcp_server import mcp, mcp_asgi
@@ -12,6 +13,7 @@ from .seed import seed_if_empty
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    check_production_settings()
     Base.metadata.create_all(engine)  # fine for this scale; a migration tool is a stated trade-off
     with SessionLocal() as db:
         seed_if_empty(db)
@@ -21,9 +23,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Twiggy Commerce API + MCP", version="0.6.0", lifespan=lifespan)
 
-# Wide open for now; we lock this to the Vercel origin when we deploy.
+# "*" locally; in production CORS_ORIGINS is the exact web origin (e.g. https://twiggy-genie.vercel.app).
+_origins = [o.strip().rstrip("/") for o in settings.cors_origins.split(",") if o.strip()] or ["*"]
 app.add_middleware(
-    CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
+    CORSMiddleware, allow_origins=_origins, allow_methods=["*"], allow_headers=["*"],
     expose_headers=["mcp-session-id", "WWW-Authenticate"],
 )
 

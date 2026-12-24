@@ -129,7 +129,7 @@ def test_invented_confirmation_id_is_refused(client, use_llm):
     auth = make_user(client)
     use_llm([call("add_to_cart", dish_id="D0001"), call("preview_order"), say("Shall I?"),
              call("place_order", confirmation_id="conf_i_made_this_up"), say("sorry")])
-    cid = conv_id(chat(client, auth, "a dosa"))
+    cid = conv_id(ev := chat(client, auth, "a dosa"))
     ev2 = chat(client, auth, "yes", cid)
     assert results(ev2, "place_order")[0]["guardrail"] == "STALE_CONFIRMATION"
     assert orders(client, auth) == []
@@ -258,3 +258,13 @@ def test_mcp_tools_convert_to_valid_gemini_declarations(client):
     assert "anyOf" not in json.dumps(schema) and '"title"' not in json.dumps(schema)
     assert schema["place_order"]["required"] == ["confirmation_id"]
     assert schema["search_restaurants"]["properties"]["max_price"]["type"] == "integer"
+
+
+def test_memory_endpoint_lists_what_genie_remembers(client, use_llm):
+    auth = make_user(client)
+    assert client.get("/api/memory", headers=auth).json()["lines"] == []
+    use_llm([call("add_to_cart", dish_id="D0001"), call("preview_order"), say("Shall I?"), place(), say("Placed")])
+    cid = conv_id(chat(client, auth, "a dosa"))
+    chat(client, auth, "yes", cid)
+    lines = client.get("/api/memory", headers=auth).json()["lines"]
+    assert any("Mysore Masala Dosa" in l for l in lines)

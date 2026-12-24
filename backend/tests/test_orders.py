@@ -248,3 +248,31 @@ def test_no_endpoint_lets_a_caller_set_the_delivery_address_on_an_order(client):
     conf = preview(client, h).json()["confirmation_id"]
     r = client.post("/api/orders", json={"confirmation_id": conf, "delivery_address": "221B Baker Street"}, headers=h)
     assert r.status_code == 201 and "Baker" not in r.json()["delivery_address"]
+
+
+# ------------------------------------------------------------ live tracking stream (G3)
+def test_order_stream_pushes_the_final_state_and_closes(client):
+    h = make_user(client)
+    order = ready_order(client, h)
+    _shift_placed_at(order["id"], _seconds_for(order["eta_minutes"] + 1))      # already delivered
+    r = client.get(f"/api/orders/{order['id']}/stream", headers=h)
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
+    import json as _json
+    events = [_json.loads(l[6:]) for l in r.text.splitlines() if l.startswith("data: ")]
+    assert [e["order"]["status"] for e in events] == ["DELIVERED"] and events[0]["type"] == "order"
+
+
+def test_order_stream_for_a_cancelled_order_ends(client):
+    h = make_user(client)
+    order = ready_order(client, h)
+    client.post(f"/api/orders/{order['id']}/cancel", headers=h)
+    r = client.get(f"/api/orders/{order['id']}/stream", headers=h)
+    assert '"CANCELLED"' in r.text
+
+
+def test_order_stream_is_private_and_needs_login(client):
+    a, b = make_user(client), make_user(client)
+    order = ready_order(client, a)
+    r = client.get(f"/api/orders/{order['id']}/stream", headers=b)
+    assert '"type": "error"' in r.text and "ORD-" not in r.text.replace(order["id"], "")
+    assert client.get(f"/api/orders/{order['id']}/stream").status_code == 401

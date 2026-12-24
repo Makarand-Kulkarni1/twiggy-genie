@@ -25,6 +25,7 @@ from ..db import get_db
 from ..deps import bearer, get_current_user
 from ..errors import CommerceError
 from ..llm import GeminiLLM
+from ..memory import preference_summary
 from ..models import User
 from ..models_chat import ChatMessage, Conversation
 
@@ -99,3 +100,10 @@ def conversation_messages(conversation_id: str, user: User = Depends(get_current
             elif p.text:
                 out.append({"role": "user" if content.role == "user" else "assistant", "text": p.text})
     return out
+
+
+@router.get("/memory")
+def what_genie_remembers(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    """The preference memory (G2) the agent sees, so the UI can show it: facts computed from past orders."""
+    summary = preference_summary(db, user)
+    return {"summary": summary, "lines": [l.lstrip("- ").strip() for l in summary.splitlines() if l.strip()]}
