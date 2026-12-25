@@ -257,14 +257,6 @@ API: Docker image from `backend/Dockerfile` on Render (free), database on Neon P
 - Free-tier cold starts, and Gemini free-tier rate limits and occasional 503s.
 - Voice input depends on the browser's speech service and a working microphone.
 
-## AI usage log
-
-I used AI assistants for this project, as the brief allows; here is exactly where.
-
-- **Claude (Anthropic)** was my pair-programmer throughout: it proposed the architecture, wrote most of the backend, frontend, tests and the eval harness, and wrote the first drafts of these docs. I ran everything on my machine and on the hosts, pasted back errors and results, and made the product decisions (stack, hosting, what to build for the bonus, what to cut).
-- **Gemini** (`gemini-3.5-flash-lite` with fallbacks) is the model *inside* the product that powers Genie. It is not used to write code.
-- **How I checked the work:** 108 automated tests (`pytest`); a real Postgres check; the 40-intent eval against the live API; MCP Inspector against the live `/mcp`; and manual orders in the browser, including light/dark and mobile layouts.
-- **What I corrected after AI output:** stale conversation ids after the database move (the agent now starts a fresh conversation), the two eval-scorer fixes described above, and the database region mismatch that made the live app slow.
 
 ## Repository layout
 
