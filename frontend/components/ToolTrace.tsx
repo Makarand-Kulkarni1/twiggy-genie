@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { rupees } from "@/lib/api";
+import { Shield } from "./Icons";
 
 export type Step = {
   id: string;
@@ -12,18 +13,18 @@ export type Step = {
   result?: unknown;
 };
 
-const LABELS: Record<string, string> = {
-  search_restaurants: "Searched restaurants",
-  get_menu: "Opened a menu",
-  add_to_cart: "Added to cart",
-  update_cart_item: "Changed the cart",
-  clear_cart: "Cleared the cart",
-  view_cart: "Checked the cart",
-  preview_order: "Previewed the order",
-  place_order: "Placed the order",
-  track_order: "Checked order status",
-  cancel_order: "Cancelled the order",
-  get_profile: "Read your profile",
+export const TOOL_META: Record<string, { label: string; doing: string; icon: string }> = {
+  search_restaurants: { label: "Searched restaurants", doing: "Searching menus", icon: "\u{1F50E}" },
+  get_menu: { label: "Opened a menu", doing: "Reading the menu", icon: "\u{1F4D6}" },
+  add_to_cart: { label: "Added to cart", doing: "Adding to your cart", icon: "\u{1F6D2}" },
+  update_cart_item: { label: "Changed the cart", doing: "Updating your cart", icon: "\u270F\uFE0F" },
+  clear_cart: { label: "Cleared the cart", doing: "Clearing your cart", icon: "\u{1F9F9}" },
+  view_cart: { label: "Checked the cart", doing: "Checking your cart", icon: "\u{1F9FA}" },
+  preview_order: { label: "Previewed the order", doing: "Preparing your preview", icon: "\u{1F9FE}" },
+  place_order: { label: "Placed the order", doing: "Placing your order", icon: "\u2705" },
+  track_order: { label: "Checked order status", doing: "Checking your order", icon: "\u{1F4CD}" },
+  cancel_order: { label: "Cancelled the order", doing: "Cancelling your order", icon: "\u2716\uFE0F" },
+  get_profile: { label: "Read your profile", doing: "Reading your profile", icon: "\u{1F464}" },
 };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -36,7 +37,7 @@ function summarize(step: Step): string {
   if (!r) return "";
   switch (step.name) {
     case "search_restaurants":
-      return `${r.total_matches} restaurants found` + (r.hidden_unsafe_dishes ? `, ${r.hidden_unsafe_dishes} unsafe dishes hidden` : "");
+      return `${r.total_matches} restaurants` + (r.hidden_unsafe_dishes ? `, ${r.hidden_unsafe_dishes} unsafe dishes hidden` : "");
     case "get_menu":
       return `${r.restaurant?.name} (${r.dishes?.length} dishes)`;
     case "add_to_cart":
@@ -60,7 +61,7 @@ function argSummary(args: Record<string, unknown>): string {
     .filter(([, v]) => v !== null && v !== undefined && v !== false)
     .map(([k, v]) => `${k}=${typeof v === "string" ? v : JSON.stringify(v)}`)
     .join(", ");
-  return text.length > 90 ? text.slice(0, 90) + "..." : text;
+  return text.length > 80 ? text.slice(0, 80) + "..." : text;
 }
 
 const pretty = (v: unknown) => {
@@ -72,21 +73,19 @@ export default function ToolTrace({ steps }: { steps: Step[] }) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
   if (!steps.length) return null;
   return (
-    <div className="trace" aria-label="Tool calls">
+    <ol className="trace" aria-label="What Genie did">
       {steps.map((s) => {
         const isOpen = !!open[s.id];
+        const meta = TOOL_META[s.name] ?? { label: s.name, doing: s.name, icon: "\u2699\uFE0F" };
+        const blocked = s.status === "error" && !!s.guardrail;
         return (
-          <div key={s.id} className={`step ${s.status}`}>
-            <button
-              type="button"
-              className="step-head"
-              aria-expanded={isOpen}
-              onClick={() => setOpen({ ...open, [s.id]: !isOpen })}
-            >
-              <span className="dot" aria-hidden />
-              <span className="step-name">{LABELS[s.name] ?? s.name}</span>
-              <code className="tool">{s.name}</code>
-              {s.guardrail && s.status === "error" && <span className="shield">Rule: {s.guardrail}</span>}
+          <li key={s.id} className={`step ${s.status} ${blocked ? "blocked" : ""}`}>
+            <button type="button" className="step-head" aria-expanded={isOpen} onClick={() => setOpen({ ...open, [s.id]: !isOpen })}>
+              <span className="step-icon" aria-hidden>
+                {blocked ? <Shield size={15} /> : meta.icon}
+              </span>
+              <span className="step-name">{s.status === "running" ? meta.doing + "..." : meta.label}</span>
+              {blocked && <span className="shield">Safety rule: {s.guardrail}</span>}
               <span className="step-sum">{summarize(s) || argSummary(s.args)}</span>
               <span className="caret" aria-hidden>
                 {isOpen ? "\u2212" : "+"}
@@ -94,15 +93,16 @@ export default function ToolTrace({ steps }: { steps: Step[] }) {
             </button>
             {isOpen && (
               <div className="step-body">
+                <code className="tool">{s.name}</code>
                 <div className="label">Arguments</div>
                 <pre>{pretty(s.args)}</pre>
                 <div className="label">{s.status === "error" ? "Error" : "Result"}</div>
                 <pre>{s.result === undefined ? "(waiting)" : pretty(s.result)}</pre>
               </div>
             )}
-          </div>
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

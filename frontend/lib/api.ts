@@ -83,6 +83,27 @@ export type DoneMeta = {
   latency_ms: number;
 };
 
+export type Dish = {
+  id: string;
+  restaurant_id: string;
+  name: string;
+  veg_type: string;
+  jain_friendly: boolean;
+  spice_level: number;
+  allergens: string[];
+  price: number;
+  prep_minutes: number;
+  rating: number;
+  eta_minutes: number;
+  allowed: boolean;
+  blocked_reasons: string[];
+};
+
+export type Restaurant = { id: string; name: string; cuisine: string; city: string; rating: number; eta_minutes: number };
+export type SearchHit = Restaurant & { top_dishes: Dish[] };
+export type SearchResult = { results: SearchHit[]; total_matches: number; hidden_unsafe_dishes: number };
+export type MenuResult = { restaurant: Restaurant; dishes: Dish[] };
+
 export type ChatEvent =
   | { type: "conversation"; id: string }
   | { type: "text"; delta: string }
@@ -164,10 +185,16 @@ async function* sse<T>(path: string, token: string, init: RequestInit): AsyncGen
   }
 }
 
-export function streamChat(token: string, message: string, conversationId: string | null, signal: AbortSignal) {
+export function streamChat(
+  token: string,
+  message: string,
+  conversationId: string | null,
+  signal: AbortSignal,
+  context?: string,
+) {
   return sse<ChatEvent>("/api/chat", token, {
     method: "POST",
-    body: JSON.stringify({ message, conversation_id: conversationId }),
+    body: JSON.stringify({ message, conversation_id: conversationId, context: context || undefined }),
     signal,
   });
 }

@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, ApiError, ProfileInput } from "@/lib/api";
+import { useTheme } from "@/lib/theme";
+import { Moon, Sun } from "./Icons";
 import ProfileForm from "./ProfileForm";
 
 type Mode = "demo" | "signup" | "login";
@@ -20,6 +22,14 @@ export default function Welcome({ onAuthed }: { onAuthed: (token: string) => voi
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [slow, setSlow] = useState(false);
+  const { theme, toggle } = useTheme();
+
+  useEffect(() => {
+    if (!busy) return setSlow(false);
+    const t = setTimeout(() => setSlow(true), 5000);
+    return () => clearTimeout(t);
+  }, [busy]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -45,11 +55,14 @@ export default function Welcome({ onAuthed }: { onAuthed: (token: string) => voi
 
   return (
     <main className="welcome">
+      <button className="icon-btn welcome-top" onClick={toggle} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+        {theme === "dark" ? <Sun /> : <Moon />}
+      </button>
       <section className="hero">
         <div className="logo">
           Twiggy <span>Genie</span>
         </div>
-        <h1>Order food by just asking.</h1>
+        <h1>Order food by <em>just asking.</em></h1>
         <p>
           Tell Genie what you feel like. It searches real menus, respects your diet and allergies, shows you the cart,
           and orders only after you say yes.
@@ -112,6 +125,7 @@ export default function Welcome({ onAuthed }: { onAuthed: (token: string) => voi
         <button className="primary" disabled={busy}>
           {busy ? "One moment..." : mode === "demo" ? "Start ordering" : mode === "signup" ? "Create account" : "Sign in"}
         </button>
+        {slow && <p className="wake">Waking up the kitchen... the free server sleeps when idle and can take up to a minute.</p>}
       </form>
     </main>
   );

@@ -49,6 +49,8 @@ def get_llm():
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=2000)
     conversation_id: str | None = None
+    # Optional hint from the app, e.g. "Local time 8:40 PM (evening). Mumbai: 27C, light rain." Untrusted and capped.
+    context: str | None = Field(default=None, max_length=500)
 
 
 @router.post("/chat")
@@ -63,7 +65,8 @@ async def chat(
     async def stream():
         try:
             async for event in agent.run_turn(
-                user_id=user_id, token=token, conversation_id=body.conversation_id, message=body.message, llm=llm
+                user_id=user_id, token=token, conversation_id=body.conversation_id, message=body.message, llm=llm,
+                context=body.context,
             ):
                 yield f"data: {json.dumps(event, ensure_ascii=False, default=str)}\n\n"
         except CommerceError as e:
