@@ -104,7 +104,14 @@ Use the token as the bearer token on `/mcp`:
 
 The Inspector connected to the live server is screenshot 6 above.
 
-**Test logins.** There are no shared passwords to leak. Every token from `POST /api/eval/token` is a fresh user with the profile you send (no password, cannot log in). The web app's **Quick start** tab uses the same endpoint. To test normal accounts, use **Create account** (email + password of 8+ characters) and **Sign in**.
+**Test logins.** Two ways in, both without any setup:
+
+| Method | Details |
+|---|---|
+| Demo account | Email `demo@twiggy.test`, password `Twiggy-Demo-2026` (Vegetarian, Bengaluru, Rs 500) |
+| Quick start | The web app's **Quick start** tab makes a fresh user with the profile you choose (no password) |
+
+For MCP clients, every token from `POST /api/eval/token` is a fresh user with the profile you send. To test normal accounts, use **Create account** (email and password of 8+ characters) and **Sign in**.
 
 ## What is built
 
